@@ -1,0 +1,75 @@
+<div class="tasks-container">
+  <h2>Manage Tasks</h2>
+
+  <!-- Filters -->
+  <div class="filters">
+    <select [(ngModel)]="filterProject">
+      <option value="">All Projects</option>
+      <option *ngFor="let project of projects" [value]="project.id">{{ project.name }}</option>
+    </select>
+
+    <select [(ngModel)]="filterStatus">
+      <option value="">All Statuses</option>
+      <option>Not Started</option>
+      <option>In Progress</option>
+      <option>Completed</option>
+    </select>
+  </div>
+
+  <!-- Add Task -->
+  <div class="add-task">
+    <input type="text" [(ngModel)]="newTask.title" placeholder="Task Title" />
+    <input type="text" [(ngModel)]="newTask.description" placeholder="Description" />
+    <input type="date" [(ngModel)]="newTask.dueDate" />
+    <select [(ngModel)]="newTask.priority">
+      <option>Low</option>
+      <option selected>Medium</option>
+      <option>High</option>
+    </select>
+    <select [(ngModel)]="newTask.status">
+      <option>Not Started</option>
+      <option>In Progress</option>
+      <option>Completed</option>
+    </select>
+    <select [(ngModel)]="newTask.projectId">
+      <option value="" disabled selected>Select Project</option>
+      <option *ngFor="let project of projects" [value]="project.id">{{ project.name }}</option>
+    </select>
+    <button (click)="addTask()">Add Task</button>
+  </div>
+
+  <hr />
+
+  <!-- Task List -->
+<div *ngFor="let task of filteredAndSortedTasks()" class="task-card">
+    <div *ngIf="editingTask?.id !== task.id">
+<h4>{{ task.title }} <span>({{ getProjectName(task.projectId) }})</span></h4>
+      <p>{{ task.description }}</p>
+      <p>Due: {{ task.dueDate }} | Priority: {{ task.priority }} | Status: {{ task.status }}</p>
+      <button (click)="editTask(task)">Edit</button>
+      <button (click)="deleteTask(task.id)">Delete</button>
+    </div>
+
+    <!-- Edit Task Form -->
+    <div *ngIf="editingTask?.id === task.id">
+      <input type="text" [(ngModel)]="editingTask.title" />
+      <input type="text" [(ngModel)]="editingTask.description" />
+      <input type="date" [(ngModel)]="editingTask.dueDate" />
+      <select [(ngModel)]="editingTask.priority">
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+      </select>
+      <select [(ngModel)]="editingTask.status">
+        <option>Not Started</option>
+        <option>In Progress</option>
+        <option>Completed</option>
+      </select>
+      <select [(ngModel)]="editingTask.projectId">
+        <option *ngFor="let project of projects" [value]="project.id">{{ project.name }}</option>
+      </select>
+      <button (click)="updateTask()">Update</button>
+      <button (click)="cancelEdit()">Cancel</button>
+    </div>
+  </div>
+</div>
